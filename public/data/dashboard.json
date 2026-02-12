@@ -1,0 +1,272 @@
+{
+  "title": "AI 信息展示面板",
+  "description": "系统监控与数据可视化仪表板",
+  "theme": "auto",
+  "refreshInterval": 30,
+  "layout": {
+    "columns": 12,
+    "gap": "1rem"
+  },
+  "modules": [
+    {
+      "id": "cpu-usage",
+      "type": "stat",
+      "title": "CPU 使用率",
+      "span": 3,
+      "value": 78.5,
+      "unit": "%",
+      "change": 12,
+      "changeType": "positive",
+      "icon": "cpu",
+      "status": "warning",
+      "description": "较上周平均值"
+    },
+    {
+      "id": "memory-usage",
+      "type": "stat",
+      "title": "内存使用",
+      "span": 3,
+      "value": 12.4,
+      "unit": "GB",
+      "change": -5,
+      "changeType": "negative",
+      "icon": "memory",
+      "status": "normal",
+      "description": "总容量 32GB"
+    },
+    {
+      "id": "disk-usage",
+      "type": "stat",
+      "title": "磁盘使用",
+      "span": 3,
+      "value": 456,
+      "unit": "GB",
+      "change": 8,
+      "changeType": "positive",
+      "icon": "hardDrive",
+      "status": "normal",
+      "description": "总容量 1TB"
+    },
+    {
+      "id": "network-traffic",
+      "type": "stat",
+      "title": "网络流量",
+      "span": 3,
+      "value": 2.4,
+      "unit": "MB/s",
+      "change": 23,
+      "changeType": "positive",
+      "icon": "network",
+      "status": "normal",
+      "description": "实时上传下载"
+    },
+    {
+      "id": "system-load-trend",
+      "type": "lineChart",
+      "title": "系统负载趋势",
+      "span": 6,
+      "height": 300,
+      "showArea": true,
+      "showLegend": true,
+      "xAxis": ["00:00", "04:00", "08:00", "12:00", "16:00", "20:00", "23:59"],
+      "series": [
+        {
+          "name": "CPU",
+          "data": [30, 45, 78, 65, 82, 55, 40],
+          "color": "#4a90e2"
+        },
+        {
+          "name": "内存",
+          "data": [40, 42, 58, 62, 68, 60, 45],
+          "color": "#4ade80"
+        }
+      ]
+    },
+    {
+      "id": "service-requests",
+      "type": "barChart",
+      "title": "各服务请求量",
+      "span": 6,
+      "height": 300,
+      "stacked": false,
+      "showLegend": true,
+      "xAxis": ["API", "Web", "Mobile", "Worker", "Cache"],
+      "series": [
+        {
+          "name": "请求数",
+          "data": [1250, 980, 750, 520, 890],
+          "color": "#4a90e2"
+        }
+      ]
+    },
+    {
+      "id": "resource-distribution",
+      "type": "pieChart",
+      "title": "资源使用分布",
+      "span": 4,
+      "height": 300,
+      "showTotal": true,
+      "donut": true,
+      "data": [
+        { "name": "CPU", "value": 35, "color": "#4a90e2" },
+        { "name": "内存", "value": 28, "color": "#4ade80" },
+        { "name": "磁盘", "value": 20, "color": "#fbbf24" },
+        { "name": "网络", "value": 17, "color": "#f87171" }
+      ]
+    },
+    {
+      "id": "performance-metrics",
+      "type": "radarChart",
+      "title": "性能指标",
+      "span": 4,
+      "height": 300,
+      "indicators": [
+        { "name": "CPU", "max": 100 },
+        { "name": "内存", "max": 100 },
+        { "name": "磁盘", "max": 100 },
+        { "name": "网络", "max": 100 },
+        { "name": "IO", "max": 100 }
+      ],
+      "series": [
+        {
+          "name": "当前",
+          "data": [75, 60, 45, 80, 55],
+          "color": "#4a90e2"
+        }
+      ]
+    },
+    {
+      "id": "cpu-gauge",
+      "type": "gauge",
+      "title": "CPU 负载",
+      "span": 4,
+      "height": 250,
+      "value": 65,
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "ranges": [
+        { "min": 0, "max": 60, "color": "#4ade80" },
+        { "min": 60, "max": 80, "color": "#fbbf24" },
+        { "min": 80, "max": 100, "color": "#f87171" }
+      ]
+    },
+    {
+      "id": "system-logs",
+      "type": "logList",
+      "title": "系统日志",
+      "span": 6,
+      "maxHeight": "350px",
+      "autoScroll": true,
+      "showSource": true,
+      "logs": [
+        {
+          "timestamp": "2024-01-15 14:32:01",
+          "level": "INFO",
+          "message": "服务启动成功，监听端口 8080",
+          "source": "main"
+        },
+        {
+          "timestamp": "2024-01-15 14:31:45",
+          "level": "WARN",
+          "message": "内存使用超过80%，建议优化",
+          "source": "monitor"
+        },
+        {
+          "timestamp": "2024-01-15 14:30:22",
+          "level": "INFO",
+          "message": "数据库连接池初始化完成，连接数: 20",
+          "source": "database"
+        },
+        {
+          "timestamp": "2024-01-15 14:28:15",
+          "level": "DEBUG",
+          "message": "缓存命中率: 87.5%",
+          "source": "cache"
+        },
+        {
+          "timestamp": "2024-01-15 14:25:00",
+          "level": "ERROR",
+          "message": "API 请求超时: /api/v1/users",
+          "source": "api"
+        },
+        {
+          "timestamp": "2024-01-15 14:20:33",
+          "level": "INFO",
+          "message": "定时任务执行完成: 数据清理",
+          "source": "scheduler"
+        }
+      ]
+    },
+    {
+      "id": "device-info",
+      "type": "infoList",
+      "title": "设备信息",
+      "span": 6,
+      "items": [
+        { "label": "主机名", "value": "server-01", "icon": "server", "copyable": true },
+        { "label": "操作系统", "value": "Ubuntu 22.04 LTS", "icon": "linux" },
+        { "label": "内核版本", "value": "5.15.0-91-generic", "icon": "code", "copyable": true },
+        { "label": "运行时间", "value": "15天 3小时 24分", "icon": "clock" },
+        { "label": "IP 地址", "value": "192.168.1.100", "icon": "network", "copyable": true },
+        { "label": "CPU 型号", "value": "Intel Xeon E5-2680", "icon": "cpu" }
+      ]
+    },
+    {
+      "id": "service-status",
+      "type": "status",
+      "title": "服务状态",
+      "span": 6,
+      "services": [
+        { "name": "API 服务", "status": "online", "description": "运行正常，响应时间 12ms" },
+        { "name": "数据库", "status": "online", "description": "连接正常，活跃连接 15" },
+        { "name": "缓存服务", "status": "warning", "description": "负载较高，命中率 87%" },
+        { "name": "消息队列", "status": "online", "description": "运行正常，待处理 23" },
+        { "name": "文件存储", "status": "online", "description": "运行正常，存储 67%" },
+        { "name": "搜索服务", "status": "maintenance", "description": "计划维护中" }
+      ]
+    },
+    {
+      "id": "storage-usage",
+      "type": "progress",
+      "title": "存储使用",
+      "span": 6,
+      "items": [
+        { "label": "系统盘", "value": 75, "max": 100, "unit": "GB" },
+        { "label": "数据盘", "value": 420, "max": 500, "unit": "GB" },
+        { "label": "备份盘", "value": 180, "max": 200, "unit": "GB" }
+      ]
+    },
+    {
+      "id": "process-list",
+      "type": "table",
+      "title": "进程列表",
+      "span": 6,
+      "height": 300,
+      "columns": [
+        { "key": "pid", "title": "PID", "width": 80 },
+        { "key": "name", "title": "进程名" },
+        { "key": "cpu", "title": "CPU%", "sortable": true },
+        { "key": "memory", "title": "内存", "sortable": true },
+        { "key": "status", "title": "状态" }
+      ],
+      "data": [
+        { "pid": 1234, "name": "nginx", "cpu": 2.5, "memory": "128MB", "status": "running" },
+        { "pid": 1235, "name": "mysql", "cpu": 5.2, "memory": "512MB", "status": "running" },
+        { "pid": 1236, "name": "redis", "cpu": 1.2, "memory": "64MB", "status": "running" },
+        { "pid": 1237, "name": "nodejs", "cpu": 8.5, "memory": "256MB", "status": "running" },
+        { "pid": 1238, "name": "python", "cpu": 12.3, "memory": "384MB", "status": "running" }
+      ]
+    },
+    {
+      "id": "system-announcement",
+      "type": "text",
+      "title": "系统公告",
+      "span": 6,
+      "content": "系统将于今晚 02:00 进行例行维护，预计耗时 30 分钟。\n\n维护内容:\n- 更新系统补丁\n- 优化数据库性能\n- 清理过期日志\n\n维护期间服务可能短暂不可用，请提前做好准备。如有问题请联系技术支持。",
+      "timestamp": "2024-01-15 10:00:00",
+      "tags": ["维护", "通知", "重要"],
+      "markdown": false
+    }
+  ]
+}

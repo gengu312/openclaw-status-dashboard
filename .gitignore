@@ -1,0 +1,12 @@
+# deps
+node_modules/
+
+# build
+.dist/
+dist/
+
+# logs
+*.log
+
+# OS
+.DS_Store
